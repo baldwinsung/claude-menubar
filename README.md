@@ -4,7 +4,7 @@
 > numbers, session and weekly usage with reset times, at the bottom of every
 > Claude Code session. Use that instead.
 > To remove the app:
-> `curl -fsSLO https://raw.githubusercontent.com/baldwinsung/homebrew-tap/main/uninstall-menubar-apps.sh && bash uninstall-menubar-apps.sh claude`
+> `osascript -e 'quit app "SimpleClaudeMenuBar"'; rm -rf /Applications/SimpleClaudeMenuBar.app; defaults delete com.baldwinsung.SimpleClaudeMenuBar`
 
 ## Instead: [claude-statusline](https://github.com/baldwinsung/claude-statusline)
 
@@ -146,7 +146,7 @@ scripts/
   release.sh         Sign (Developer ID) → notarize → staple → zip
   release-unsigned.sh  Build + ad-hoc sign + zip for an unsigned GitHub release
   make-icon.sh       Render the app icon
-Casks/               Homebrew cask (mirrored into baldwinsung/homebrew-tap)
+Casks/               Homebrew cask (the homebrew-tap repo was retired 2026-12-02)
 docs/                Screenshot + release verification notes
 ```
 
@@ -165,8 +165,7 @@ Then:
 
 1. Create a GitHub release `v0.1.0` and upload `build/SimpleClaudeMenuBar-0.1.0.zip`.
 2. Update `version` + `sha256` in the cask (the sha is printed by the script).
-3. Mirror that cask into the public **`baldwinsung/homebrew-tap`** repo so
-   `brew install --cask` resolves it.
+3. (Historical: the cask was mirrored into a homebrew-tap repo, retired 2026-12-02.)
 
 ## Credits
 
